@@ -1,0 +1,388 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #e9e9e9;
+  background: #1e1e1e;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #1e1e1e;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  background: #1e1e1e;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.headline-highlight {
+  color: #eee0c6;
+  text-shadow: 0 0 32px rgba(238, 224, 198, 0.18), 0 0 56px rgba(162, 71, 63, 0.22);
+}
+
+.quiz-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background:
+    linear-gradient(120deg, rgba(238, 224, 198, 0.16), transparent 24%, transparent 70%, rgba(162, 71, 63, 0.12)),
+    radial-gradient(circle at 20% 0%, rgba(238, 224, 198, 0.12), transparent 28%),
+    radial-gradient(circle at 100% 100%, rgba(51, 72, 39, 0.24), transparent 32%);
+  opacity: 0.82;
+}
+
+.quiz-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.premium-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-button::after {
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 30%;
+  content: '';
+  background: linear-gradient(90deg, transparent, rgba(238, 224, 198, 0.42), transparent);
+  transform: skewX(-18deg);
+  transition: left 600ms ease;
+}
+
+.premium-button:hover::after {
+  left: 110%;
+}
+
+.progress-energy {
+  box-shadow: 0 0 18px rgba(238, 224, 198, 0.35), 0 0 26px rgba(162, 71, 63, 0.22);
+}
+
+.progress-energy::after {
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  content: '';
+  background: #eee0c6;
+  border-radius: 999px;
+  box-shadow: 0 0 20px rgba(238, 224, 198, 0.85), 0 0 38px rgba(162, 71, 63, 0.4);
+  transform: translateY(-50%);
+}
+
+.option-enter {
+  position: relative;
+  animation: optionEnter 520ms cubic-bezier(.2,.75,.2,1) both;
+}
+
+.selected-option {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.selected-option::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border-radius: 8px;
+  box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.16);
+}
+
+.cold-mist {
+  background:
+    linear-gradient(100deg, transparent, rgba(238, 224, 198, 0.035), transparent 58%),
+    radial-gradient(ellipse at 30% 72%, rgba(233, 233, 233, 0.06), transparent 36%),
+    radial-gradient(ellipse at 80% 42%, rgba(238, 224, 198, 0.045), transparent 30%);
+  filter: blur(18px);
+  opacity: 0.82;
+  animation: mistMove 16s ease-in-out infinite alternate;
+}
+
+.cold-particles {
+  background-image:
+    radial-gradient(circle, rgba(238, 224, 198, 0.46) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(233, 233, 233, 0.22) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(162, 71, 63, 0.22) 0 1px, transparent 1.5px);
+  background-position: 0 0, 58px 92px, 140px 34px;
+  background-size: 150px 150px, 210px 210px, 260px 260px;
+  mask-image: radial-gradient(circle at center, black, transparent 82%);
+  opacity: 0.6;
+  animation: iceParticle 18s linear infinite;
+}
+
+.fruit-object {
+  transform-origin: center;
+  translate: var(--phase-x, 0) var(--phase-y, 0);
+  will-change: transform;
+}
+
+.moving-fruit-shell {
+  transform: translate3d(-999px, -999px, 0);
+  transform-origin: center;
+  will-change: transform;
+}
+
+.fruit-crisp {
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.48)) drop-shadow(0 0 22px rgba(162, 71, 63, 0.16));
+}
+
+.fruit-soft {
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.34)) drop-shadow(0 0 20px rgba(238, 224, 198, 0.1));
+}
+
+.fruit-depth {
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.52)) saturate(0.82);
+}
+
+.ice-crystal {
+  filter: drop-shadow(0 0 18px rgba(238, 224, 198, 0.2));
+}
+
+.floatFruitSlow {
+  animation: floatFruitSlow 15s ease-in-out infinite;
+}
+
+.floatFruitMedium {
+  animation: floatFruitMedium 10s ease-in-out infinite;
+}
+
+.rotateFruit {
+  animation-name: floatFruitSlow, rotateFruit;
+  animation-duration: 15s, 24s;
+  animation-timing-function: ease-in-out, linear;
+  animation-iteration-count: infinite, infinite;
+}
+
+.driftFruit {
+  animation: driftFruit 20s ease-in-out infinite;
+}
+
+.pulseGlow {
+  animation: pulseGlow 5.5s ease-in-out infinite;
+}
+
+.iceParticle {
+  animation: iceParticle 9s ease-in-out infinite;
+}
+
+.fruit-strawberry,
+.fruit-pineapple,
+.fruit-berry,
+.fruit-slice,
+.fruit-frost {
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.44));
+  translate: var(--phase-x, 0) var(--phase-y, 0);
+}
+
+.fruit-strawberry {
+  border-radius: 48% 48% 58% 58%;
+  background:
+    radial-gradient(circle at 30% 36%, rgba(238, 224, 198, 0.65) 0 2px, transparent 3px),
+    radial-gradient(circle at 62% 55%, rgba(238, 224, 198, 0.55) 0 2px, transparent 3px),
+    linear-gradient(145deg, #c95a50, #7e2d2a 72%);
+  clip-path: polygon(50% 0, 92% 18%, 100% 55%, 50% 100%, 0 55%, 8% 18%);
+}
+
+.fruit-strawberry::before {
+  position: absolute;
+  inset: -16% 22% auto;
+  height: 28%;
+  content: '';
+  background: linear-gradient(135deg, #405b31, #7f9a53);
+  clip-path: polygon(50% 0, 64% 38%, 100% 22%, 75% 62%, 88% 100%, 50% 76%, 12% 100%, 25% 62%, 0 22%, 36% 38%);
+}
+
+.fruit-pineapple {
+  border-radius: 46% 46% 38% 38%;
+  background:
+    linear-gradient(45deg, transparent 46%, rgba(51, 72, 39, 0.36) 47% 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, rgba(51, 72, 39, 0.28) 47% 53%, transparent 54%),
+    linear-gradient(160deg, #e9b85c, #a2473f 96%);
+  background-size: 22px 22px, 22px 22px, auto;
+}
+
+.fruit-pineapple::before {
+  position: absolute;
+  inset: -34% 18% auto;
+  height: 42%;
+  content: '';
+  background: linear-gradient(135deg, #334827, #779154);
+  clip-path: polygon(50% 0, 60% 44%, 100% 8%, 73% 56%, 84% 100%, 50% 68%, 16% 100%, 27% 56%, 0 8%, 40% 44%);
+}
+
+.fruit-berry {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(238, 224, 198, 0.82), transparent 15%),
+    linear-gradient(145deg, #a2473f, #55201d);
+}
+
+.fruit-berry::after {
+  position: absolute;
+  inset: 14%;
+  content: '';
+  border: 1px solid rgba(238, 224, 198, 0.24);
+  border-radius: inherit;
+}
+
+.fruit-slice {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(238, 224, 198, 0.88) 0 28%, transparent 30%),
+    conic-gradient(from 20deg, #eee0c6, #a2473f, #334827, #eee0c6);
+  opacity: 0.55;
+}
+
+.fruit-frost {
+  background:
+    linear-gradient(45deg, transparent 42%, rgba(238, 224, 198, 0.55) 44% 56%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, rgba(233, 233, 233, 0.42) 44% 56%, transparent 58%);
+  opacity: 0.32;
+}
+
+@keyframes optionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes mistMove {
+  from {
+    transform: translate3d(-3%, 1%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(3%, -2%, 0) scale(1.08);
+  }
+}
+
+@keyframes floatFruitSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -28px, 0) rotate(5deg) scale(1.04);
+  }
+}
+
+@keyframes floatFruitMedium {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(-14px, 18px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes rotateFruit {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes driftFruit {
+  0%,
+  100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.5%, -1.8%, 0) scale(1.03);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.32;
+    filter: blur(28px);
+  }
+  50% {
+    opacity: 0.72;
+    filter: blur(38px);
+  }
+}
+
+@keyframes iceParticle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.82);
+  }
+  35% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -74px, 0) scale(1.16);
+  }
+}
+
+@media (max-width: 640px) {
+  .cold-particles {
+    opacity: 0.42;
+    background-size: 180px 180px, 260px 260px, 320px 320px;
+  }
+
+  .fruit-object {
+    scale: 0.78;
+  }
+
+  .fruit-depth,
+  .fruit-soft:nth-of-type(n + 2) {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
