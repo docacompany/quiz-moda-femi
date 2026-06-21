@@ -1,11 +1,11 @@
 export const quizConfig = {
-  quizId: 'frutas_congeladas',
-  quizName: 'Diagnóstico Doca - Frutas Congeladas',
-  origin: 'quiz_doca_frutas_congeladas',
-  page: 'quiz_frutas_congeladas',
+  quizId: 'moda_feminina',
+  quizName: 'Diagnóstico Doca - Moda Feminina',
+  origin: 'quiz_doca_moda_feminina',
+  page: 'quiz_moda_feminina',
   webhookUrl: 'https://nnwb.docacompany.com.br/webhook/72a6bbcd-3c50-421d-98db-6e6d3891e440',
   webhookEvent: 'lead_quiz_concluido',
-  gtmEvent: 'quiz_frutas_congeladas_concluido',
+  gtmEvent: 'quiz_moda_feminina_concluido',
   colors: {
     guava: '#a2473f',
     green: '#334827',
@@ -15,10 +15,10 @@ export const quizConfig = {
   },
   start: {
     badge: 'DIAGNÓSTICO DOCA',
-    headline: 'Somos a última assessoria de tráfego pago que sua empresa de frutas congeladas vai precisar contratar.',
-    highlights: ['última assessoria de tráfego pago', 'frutas congeladas'],
+    headline: 'Somos a última assessoria de tráfego pago que sua loja de moda feminina vai precisar contratar.',
+    highlights: ['última assessoria de tráfego pago', 'moda feminina'],
     subheadline:
-      'Responda algumas perguntas rápidas para entender mais sobre o momento atual do seu negócio e encontrar o melhor direcionamento.',
+      'Responda algumas perguntas rápidas para entendermos o momento atual da sua loja e indicarmos o melhor caminho para vender com mais previsibilidade.',
     button: 'Começar diagnóstico',
   },
   validation: {
@@ -41,20 +41,20 @@ export const quizConfig = {
   },
   steps: [
     {
-      id: 'tipo_empresa',
-      label: 'Tipo da empresa',
-      question: 'Qual o tipo da sua empresa?',
+      id: 'formato_loja',
+      label: 'Formato da loja',
+      question: 'Qual o formato da sua loja atualmente?',
       type: 'single_choice',
       required: true,
-      options: ['Atendo o comércio', 'Atendo consumidor final', 'Atendo ambos'],
+      options: ['Loja física', 'Loja online', 'Física e online'],
     },
     {
       id: 'principal_canal_vendas',
       label: 'Principal canal de vendas',
-      question: 'Qual o principal canal de vendas da sua empresa?',
+      question: 'Qual o principal canal de vendas?',
       type: 'single_choice',
       required: true,
-      options: ['Indicação', 'Representantes', 'Instagram & WhatsApp', 'Tráfego Pago', 'App Delivery'],
+      options: ['Vendas presenciais', 'Direct do Insta', 'WhatsApp', 'Messenger'],
     },
     {
       id: 'maior_desafio_comercial',
@@ -64,16 +64,15 @@ export const quizConfig = {
       required: true,
       options: [
         'Gerar mais oportunidades de vendas',
-        'Gerar oportunidades mais qualificadas',
-        'Vender com mais constância',
+        'Gerar oportunidades qualificadas',
         'Depender menos de indicação',
-        'Mensurar o resultado da operação',
+        'Mensurar os resultados de tráfego',
       ],
     },
     {
       id: 'tempo_resposta_whatsapp',
       label: 'Tempo de resposta no WhatsApp',
-      question: 'Quando a empresa recebe um contato no WhatsApp, quanto tempo leva para responder?',
+      question: 'Quando uma cliente chama no WhatsApp, quanto tempo sua equipe leva para responder?',
       type: 'single_choice',
       required: true,
       options: ['Na hora', 'Até 10 minutos', 'Até 30 minutos', 'Mais de 30 minutos'],
@@ -81,7 +80,7 @@ export const quizConfig = {
     {
       id: 'rotina_comercial',
       label: 'Rotina comercial',
-      question: 'Hoje o comercial possui uma rotina clara para atendimento dos clientes?',
+      question: 'Hoje existe uma rotina clara para atender, acompanhar e recuperar clientes interessadas?',
       type: 'single_choice',
       required: true,
       options: ['Sim, temos tudo organizado', 'Mais ou menos, podemos melhorar', 'Não, precisamos organizar tudo'],
@@ -89,19 +88,19 @@ export const quizConfig = {
     {
       id: 'ja_investiu_trafego_pago',
       label: 'Já investiu em tráfego pago',
-      question: 'Sua empresa já investiu em serviços de tráfego pago antes?',
+      question: 'Sua loja já investiu em tráfego pago antes?',
       type: 'single_choice',
       required: true,
-      options: ['Sim, já investimos', 'Não, mas queremos'],
+      options: ['Sim, já investimos', 'Não, mas queremos começar'],
     },
     {
       id: 'faturamento_mensal',
       label: 'Faturamento mensal',
-      question: 'Qual a média de faturamento mensal da empresa?',
+      question: 'Qual a média de faturamento mensal da loja?',
       type: 'single_choice',
       required: true,
       options: [
-        'Menos de 50mil por mês',
+        'Menos de 50 mil por mês',
         'De 50 a 100 mil por mês',
         'De 100 a 250 mil por mês',
         'Mais de 250 mil por mês',
@@ -125,19 +124,19 @@ export const quizConfig = {
     },
     {
       id: 'instagram_empresa',
-      label: 'Instagram da empresa',
-      question: 'Qual o Instagram da empresa?',
+      label: 'Instagram da loja',
+      question: 'Qual o Instagram da loja?',
       type: 'text',
       required: true,
-      placeholder: '@suaempresa',
+      placeholder: '@sualoja',
       normalize: 'instagram',
     },
   ],
   thankYou: {
     title:
-      'Cadastro realizado com sucesso. Em instantes entraremos em contato para prosseguir com o seu atendimento. Fique atento ao seu WhatsApp.',
+      'Cadastro realizado com sucesso. Em instantes entraremos em contato para seguir com o seu atendimento. Fique atenta ao seu WhatsApp.',
     summaryTitle: 'Resumo do seu diagnóstico',
     finalMessage:
-      'Essas informações ajudam nossa equipe a entender melhor o momento da sua operação e preparar um atendimento mais direcionado.',
+      'Essas informações ajudam nossa equipe a entender melhor o momento da sua loja e preparar uma conversa mais direcionada para o seu cenário.',
   },
 };
